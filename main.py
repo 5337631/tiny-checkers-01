@@ -1,6 +1,6 @@
 import json,os,urllib.request as u
 U=os.environ["MAKEFUN_ENV_URL"]
-N=40000
+N=40000#nodes, no clock
 G=10**9
 Z=range(32)
 F=[(q&3)*2+(q>>2&1)for q in Z]
@@ -109,7 +109,8 @@ def se(B,W,K,s,d,A,B_,p):
     kl=L[p]
     if kl[0]!=m:kl[1]=kl[0];kl[0]=m
    break
- if len(T)<3e5:T[z]=(d,(v>=B_)+2*(v<=a),v,w)
+ if len(T)<3e5:#cap
+  T[z]=(d,(v>=B_)+2*(v<=a),v,w)
  return v
 def mv(m,L):
  for x in L:
